@@ -1,0 +1,39 @@
+:root {
+    --vermelho: #d10b12;
+    --vermelho-escuro: #a8070d;
+    --preto: #080808;
+    --cinza: #6c6c6c;
+    --claro: #f7f7f7;
+    --linha: #e7e7e7;
+    --largura: 1180px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--preto);
+    background: #fff;
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.section-shell {
+    width: min(var(--largura), calc(100% - 48px));
+    margin: 0 auto;
+}
