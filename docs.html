@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Documentos, legislações e materiais de referência sobre alimentação, nutrição e boas práticas."
+        name="description" />
+    <meta content="website" property="og:type" />
+    <meta content="Por Trás das Câmeras" property="og:site_name" />
+    <meta content="Documentos | Por Trás das Câmeras" property="og:title" />
+    <meta content="https://por-de-tras-das-cameras.github.io/site/docs.html" property="og:url" />
+    <meta content="pt_BR" property="og:locale" />
+    <title>Documentos | Por Trás das Câmeras</title>
+    <link href="public/logo_marca.png" rel="icon" type="image/png" />
+    <link href="public/logo_marca.png" rel="apple-touch-icon" />
+    <link href="css/main.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/docs.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <main class="docs-main section-shell">
+
+        <section class="docs-intro">
+            <p class="eyebrow">MATERIAL DE REFERÊNCIA</p>
+            <h1>Documentos e legislação</h1>
+            <p>Links para legislações, resoluções e materiais de apoio sobre alimentação segura, higiene e boas
+                práticas.</p>
+        </section>
+
+        <section class="docs-galeria" aria-label="Imagens dos documentos">
+            <img alt="Documento 1" src="public/doc-1.jpg" tabindex="0" role="button" />
+            <img alt="Documento 2" src="public/doc-2.jpg" tabindex="0" role="button" />
+            <img alt="Documento 3" src="public/doc-3.jpg" tabindex="0" role="button" />
+            <img alt="Documento 4" src="public/doc-4.jpg" tabindex="0" role="button" />
+            <img alt="Documento 5" src="public/doc-5.jpg" tabindex="0" role="button" />
+            <img alt="Documento 6" src="public/doc-6.jpg" tabindex="0" role="button" />
+            <img alt="Documento 7" src="public/doc-7.jpg" tabindex="0" role="button" />
+        </section>
+
+        <section class="docs-links" aria-label="Links de documentos">
+            <a class="docs-card" href="https://www.legisweb.com.br/legislacao/?id=253540" rel="noopener"
+                target="_blank">
+                <span class="docs-card-titulo">Legislação</span>
+                <span class="docs-card-descricao">Texto da legislação no Legisweb.</span>
+                <span class="docs-card-host">legisweb.com.br</span>
+            </a>
+
+            <a class="docs-card" href="https://share.google/83RhwZ3brvzhK7mLx" rel="noopener" target="_blank">
+                <span class="docs-card-titulo">Material de apoio</span>
+                <span class="docs-card-descricao">Conteúdo compartilhado pelo Google.</span>
+                <span class="docs-card-host">share.google</span>
+            </a>
+
+            <a class="docs-card"
+                href="https://www.foz.pr.gov.br/wp-content/uploads/2026/02/Resolucao-RDC-216-04-ANVISA.pdf"
+                rel="noopener" target="_blank">
+                <span class="docs-card-titulo">Resolução RDC nº 216/04 (ANVISA)</span>
+                <span class="docs-card-descricao">Regulamento técnico de boas práticas para serviços de alimentação.
+                    PDF.</span>
+                <span class="docs-card-host">foz.pr.gov.br</span>
+            </a>
+
+            <a class="docs-card"
+                href="https://senacspedu-my.sharepoint.com/:b:/g/personal/gabrielly_ssgomes_senacsp_edu_br/IQAZxMrTL5LrTakZxQlISX49ASfbiFUuUZXi3u4mgH1HdmI?e=ntKWzz"
+                rel="noopener" target="_blank">
+                <span class="docs-card-titulo">Documento do Senac SP</span>
+                <span class="docs-card-descricao">Material compartilhado pelo Senac São Paulo.</span>
+                <span class="docs-card-host">sharepoint.com</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>© <span id="year"></span> Por Trás das Câmeras. Todos os direitos reservados.</span>
+        <a href="index.html">← VOLTAR PARA A PÁGINA PRINCIPAL</a>
+    </footer>
+
+    <div class="lightbox" id="lightbox" hidden>
+        <button aria-label="Fechar imagem" class="lightbox-fechar" id="lightboxFechar" type="button">×</button>
+        <img alt="" id="lightboxImg" />
+    </div>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        const galeria = document.querySelector(".docs-galeria");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxFechar = document.getElementById("lightboxFechar");
+
+        function abrirImagem(img) {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.hidden = false;
+            document.body.style.overflow = "hidden";
+            lightboxFechar.focus();
+        }
+
+        function fecharImagem() {
+            lightbox.hidden = true;
+            lightboxImg.removeAttribute("src");
+            document.body.style.overflow = "";
+        }
+
+        galeria.querySelectorAll("img").forEach((img) => {
+            img.addEventListener("click", () => abrirImagem(img));
+            img.addEventListener("keydown", (evento) => {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    abrirImagem(img);
+                }
+            });
+        });
+
+        lightboxFechar.addEventListener("click", fecharImagem);
+        lightbox.addEventListener("click", (evento) => {
+            if (evento.target === lightbox) fecharImagem();
+        });
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape" && !lightbox.hidden) fecharImagem();
+        });
+    </script>
+</body>
+
+</html>
